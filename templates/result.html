@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+      margin: 0;
+      padding: 0;
+      background-image: url("/static/3.jpg");
+      background-size: cover;              /* sawirka ha daboolo shaashada */
+      background-repeat: no-repeat;        /* ha iscelin sawirka */
+      background-position: center center;  /* ku beeg meesha dhexe */
+      background-attachment: fixed;        /* si go'an u dhigo */
+      height: 100vh;                       /* shaashada dhan ha daboolo */
+      color: #f9f9f9;                      /* qoraalka ha ahaado cad fudud */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            margin-top: 60px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #000000;
+        }
+
+        p {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: #000000;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-primary:focus {
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #fffacd;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar (if needed) -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: rgba(20, 19, 19, 0.6);">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Stress Detection</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/predict">Predict</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/upload_form">Upload File</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/contact">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/about">About</a></li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/login' %}active{% endif %}" href="/login">login</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/SignUp' %}active{% endif %}" href="/SignUp">SingUp</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/LogOut' %}active{% endif %}" href="/LogOut">LogOut</a>
+                      </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Prediction Result Section -->
+    <div class="container">
+        <h2>Prediction Result</h2>
+        <p>Your predicted mental stress score is: <strong>{{ prediction }}</strong></p>
+        <p>Your predicted mental stress category is: <strong>{{ category }}</strong></p>
+        <a href="/predict" class="btn btn-primary">Go Back</a>
+    </div>
+
+    <!-- Bootstrap JS (optional for functionality) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

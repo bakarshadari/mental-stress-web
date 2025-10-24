@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stress Detection Prediction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+       
+    body {
+        background-color: #ffffff;
+        color: #333;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .navbar {
+        background-color: rgba(20, 19, 19, 0.6) !important;
+        border-bottom: 2px solid #f9f9f9;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1)!important;
+    }
+
+    .container {
+        margin-top: 60px;
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 12px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    h2 {
+        font-weight: bold;
+        margin-bottom: 30px;
+        color: #0056b3;
+    }
+
+    label {
+        font-weight: 500;
+    }
+
+    .form-group {
+        margin-bottom: 25px;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        transition: all 0.3s ease-in-out;
+    }
+
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 8px rgba(0, 123, 255, 0.2);
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 25px;
+        font-size: 16px;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-primary:hover {
+        background-color: #0056b3;
+    }
+
+    select.form-control {
+        background-color: #f9f9f9;
+    }
+
+    .navbar-brand {
+        font-weight: bold;
+        font-size: 22px;
+    }
+
+    .navbar-nav .nav-link {
+        font-weight: 500;
+        transition: color 0.2s;
+        
+    }
+    .nav-link {
+            color: #f5f3f3 !important;
+            font-weight: 500;
+        }
+
+    .navbar-nav .nav-link:hover {
+        color: #fffacd;
+    }
+    .nav-link.active {
+  color: #FFC107 !important; /* Gold-style color */
+  font-weight: bold;
+  border-bottom: 2px solid #FFC107;
+}
+
+    @media (max-width: 768px) {
+        .container {
+            padding: 20px;
+        }
+
+        h2 {
+            font-size: 22px;
+        }
+    }
+
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="#">Stress Detection</a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNav">
+            <!-- ADD 'ms-auto' HERE -->
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                  <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link {% if request.path == '/predict' %}active{% endif %}" href="/predict">Predict</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link {% if request.path == '/upload_form' %}active{% endif %}" href="/upload_form">Upload File</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link {% if request.path == '/contact' %}active{% endif %}" href="/contact">Contact</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link {% if request.path == '/about' %}active{% endif %}" href="/about">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link {% if request.path == '/login' %}active{% endif %}" href="/login">login</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link {% if request.path == '/SignUp' %}active{% endif %}" href="/SignUp">SingUp</a>
+                  </li>
+                  <li class="nav-item">
+                    <a class="nav-link {% if request.path == '/LogOut' %}active{% endif %}" href="/LogOut">LogOut</a>
+                  </li>
+              </ul>
+          </div>
+        </div>
+      </nav>
+<div class="container">
+    <h2 class="text-center">Mental Stress Prediction</h2>
+    <form method="POST" action="/predict">
+
+
+        <!-- 1 Gender -->
+        <div class="form-group">
+            <label for="Gender">1. Gender</label>
+            <select class="form-control" id="Gender" name="Gender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Prefer not to say">Prefer not to say</option>
+
+            </select>
+        </div>
+
+        <!-- 2 University -->
+        <div class="form-group">
+            <label for="University">2. University</label>
+            <select class="form-control" id="University" name="University" required>
+                <option value="AIUB">American International University Bangladesh (AIUB)</option>
+                <option value="BAU">Bangladesh Agricultural University (BAU)</option>
+                <option value="BUET">Bangladesh University of Engineering and Technology (BUET)</option>
+                <option value="BRAC University">BRAC University</option>
+                <option value="Daffodil University">Daffodil University</option>
+                <option value="Dhaka University">Dhaka University (DU)</option>
+                <option value="DUET">Dhaka University of Engineering and Technology (DUET)</option>
+                <option value="EWU">East West University (EWU)</option>
+                <option value="IUB">Independent University, Bangladesh (IUB)</option>
+                <option value="IUT">Islamic University of Technology (IUT)</option>
+                <option value="NSU">North South University (NSU)</option>
+                <option value="PSTU">Patuakhali Science and Technology University</option>
+                <option value="RU">Rajshahi University (RU)</option>
+                <option value="RUET">Rajshahi University of Engineering and Technology (RUET)</option>
+                <option value="UIU">United International University (UIU)</option>
+            </select>
+        </div>
+
+        <!-- 3 Department -->
+        <div class="form-group">
+            <label for="Department">3. Department</label>
+            <select class="form-control" id="Department" name="Department" required>
+                <option value="Biological Sciences">Biological Sciences</option>
+                <option value="Business and Entrepreneurship Studies">Business and Entrepreneurship Studies</option>
+                <option value="Engineering_Civil">Engineering - Civil Engineering / Similar to CE</option>
+                <option value="Engineering_CS">Engineering - CS / CSE / CSC / Similar to CS</option>
+                <option value="Engineering_EEE">Engineering - EEE/ ECE / Similar to EEE</option>
+                <option value="Engineering_Mechanical">Engineering - Mechanical Engineering / Similar to ME</option>
+                <option value="Environmental_Life_Sciences">Environmental and Life Sciences</option>
+                <option value="Law_Human_Rights">Law and Human Rights</option>
+                <option value="Other">Other</option>
+                <option value="Pharmacy_Public_Health">Pharmacy and Public Health</option>
+            </select>
+        </div>
+
+        <!-- 4 Academic Year -->
+        <div class="form-group">
+            <label for="Academic_Year">4. Academic Year</label>
+            <select class="form-control" id="Academic_Year" name="Academic_Year" required>
+                <option value="First Year">First Year or Equivalent</option>
+                <option value="Second Year">Second Year or Equivalent</option>
+                <option value="Third Year">Third Year or Equivalent</option>
+                <option value="Fourth Year">Fourth Year or Equivalent</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <!-- 5 Current CGPA -->
+        <div class="form-group">
+            <label for="Current_CGPA">5. Current CGPA</label>
+            <select class="form-control" id="Current_CGPA" name="Current_CGPA" required>
+                <option value="2.50-2.99">2.50 - 2.99</option>
+                <option value="3.00-3.39">3.00 - 3.39</option>
+                <option value="3.40-3.79">3.40 - 3.79</option>
+                <option value="3.80-4.00">3.80 - 4.00</option>
+                <option value="Below 2.50">Below 2.50</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <!-- 6 Upset Academic -->
+        <div class="form-group">
+            <label for="Upset_Academic">6. In a semester, how often have you felt upset due to something that happened in your academic affairs?</label>
+            <select class="form-control" id="Upset_Academic" name="Upset_Academic" required>
+                <option value="0">0- Never</option>
+                <option value="1">1- Almost Never</option>
+                <option value="2">2- Sometimes</option>
+                <option value="3">3- Fairly Often</option>
+                <option value="4">4- Very Often</option>
+            </select>
+        </div>
+
+        <!-- 7 No Control Academic -->
+        <div class="form-group">
+            <label for="No_Control_Academic">7. In a semester, how often you felt as if you were unable to control important things in your academic affairs?</label>
+            <select class="form-control" id="No_Control_Academic" name="No_Control_Academic" required>
+                <option value="0">0- Never</option>
+                <option value="1">1- Almost Never</option>
+                <option value="2">2- Sometimes</option>
+                <option value="3">3- Fairly Often</option>
+                <option value="4">4- Very Often</option>
+            </select>
+        </div>
+
+        <!-- 8 Nervous Stress Academic -->
+        <div class="form-group">
+            <label for="Nervous_Stress_Academic">8. In a semester, how often you felt nervous and stressed because of academic pressure?</label>
+            <select class="form-control" id="Nervous_Stress_Academic" name="Nervous_Stress_Academic" required>
+                <option value="0">0- Never</option>
+                <option value="1">1- Almost Never</option>
+                <option value="2">2- Sometimes</option>
+                <option value="3">3- Fairly Often</option>
+                <option value="4">4- Very Often</option>
+            </select>
+        </div>
+
+        <!-- 9 Cope Academic -->
+        <div class="form-group">
+            <label for="Cope_Academic">9. In a semester, how often you felt as if you could not cope with all the mandatory academic activities?</label>
+            <select class="form-control" id="Cope_Academic" name="Cope_Academic" required>
+                <option value="0">0- Never</option>
+                <option value="1">1- Almost Never</option>
+                <option value="2">2- Sometimes</option>
+                <option value="3">3- Fairly Often</option>
+                <option value="4">4- Very Often</option>
+            </select>
+        </div>
+
+        <!-- 10 Confident Academic -->
+        <div class="form-group">
+            <label for="Confident_Academic">10. In a semester, how often have you felt confident about your academic performance?</label>
+            <select class="form-control" id="Confident_Academic" name="Confident_Academic" required>
+                <option value="0">0- Never</option>
+                <option value="1">1- Almost Never</option>
+                <option value="2">2- Sometimes</option>
+                <option value="3">3- Fairly Often</option>
+                <option value="4">4- Very Often</option>
+            </select>
+        </div>
+
+        <!-- 11 Academic Going Well -->
+        <div class="form-group">
+            <label for="Academic_Going_Well">11. How often do you feel that your academic affairs are going well?</label>
+            <select class="form-control" id="Academic_Going_Well" name="Academic_Going_Well" required>
+                <option value="0">0- Never</option>
+                <option value="1">1- Almost Never</option>
+                <option value="2">2- Sometimes</option>
+                <option value="3">3- Fairly Often</option>
+                <option value="4">4- Very Often</option>
+            </select>
+        </div>
+         <!-- Su'aal 12: Irritation_Control -->
+         <div class="form-group">
+            <label for="Irritation_Control">12. In a semester, how often you felt confident about your ability to handle your academic / university problems?</label>
+            <select class="form-control" id="Irritation_Control" name="Irritation_Control" required>
+                <option value="0">0- Never</option>
+                <option value="1">1- Almost Never</option>
+                <option value="2">2- Sometimes</option>
+                <option value="3">3- Fairly Often</option>
+                <option value="4">4- Very Often</option>
+            </select>
+        </div>
+
+        <!-- Su'aal 13: Top_Performance -->
+        <div class="form-group">
+            <label for="Top_Performance">13. In a semester, how often you felt as if your academic performance was on top?</label>
+            <select class="form-control" id="Top_Performance" name="Top_Performance" required>
+                <option value="0">0 - Never</option>
+                <option value="1">1 - Almost Never</option>
+                <option value="2">2 - Sometimes</option>
+                <option value="3">3 - Fairly Often</option>
+                <option value="4">4 - Very Often</option>
+            </select>
+        </div>
+
+        <!-- Su'aal 14: Anger_LowGrades -->
+        <div class="form-group">
+            <label for="Anger_LowGrades">14. In a semester, how often you got angered due to bad performance or low grades that is beyond your control?</label>
+            <select class="form-control" id="Anger_LowGrades" name="Anger_LowGrades" required>
+                <option value="0">0- Never</option>
+                <option value="1">1- Almost Never</option>
+                <option value="2">2- Sometimes</option>
+                <option value="3">3- Fairly Often</option>
+                <option value="4">4- Very Often</option>
+            </select>
+        </div>
+
+        <!-- Su'aal 15: Overwhelmed_Difficulties -->
+        <div class="form-group">
+            <label for="Overwhelmed_Difficulties">15. In a semester, how often you felt as if academic difficulties are piling up so high that you could not overcome them?</label>
+            <select class="form-control" id="Overwhelmed_Difficulties" name="Overwhelmed_Difficulties" required>
+                <option value="0">0- Never</option>
+                <option value="1">1- Almost Never</option>
+                <option value="2">2- Sometimes</option>
+                <option value="3">3- Fairly Often</option>
+                <option value="4">4- Very Often</option>
+            </select>
+        </div>
+
+        <!-- Su'aal 16: Worry_Academic -->
+        <div class="form-group">
+            <label for="Worry_Academic">16. In a semester, how often have you been unable to stop worrying about your academic affairs?"</label>
+            <select class="form-control" id="Worry_Academic" name="Worry_Academic" required>
+              
+                <option value="0">0- Not at all</option>
+                <option value="1">1- Several days</option>
+                <option value="2">2- More than half the days</option>
+                <option value="3">3- Nearly every day</option>
+            </select>
+        </div>
+
+        <!-- Su'aal 17: Relax_Trouble -->
+        <div class="form-group">
+            <label for="Relax_Trouble">17.In a semester, how often have you had trouble relaxing due to academic pressure?</label>
+            <select class="form-control" id="Relax_Trouble" name="Relax_Trouble" required>
+                <option value="0">0- Not at all</option>
+                <option value="1">1- Several days</option>
+                <option value="2">2- More than half the days</option>
+                <option value="3">3- Nearly every day</option>
+                
+            </select>
+        </div>
+
+        <!-- Su'aal 18: Irritated_Academic -->
+        <div class="form-group">
+            <label for="Irritated_Academic">18. In a semester, how often have you been easily annoyed or irritated because of academic pressure?</label>
+            <select class="form-control" id="Irritated_Academic" name="Irritated_Academic" required>
+                <option value="0">0- Not at all</option>
+                <option value="1">1- Several days</option>
+                <option value="2">2- More than half the days</option>
+                <option value="3">3- Nearly every day</option>
+            </select>
+        </div>
+
+        <!-- Su'aal 19: Excessive_Worry -->
+        <div class="form-group">
+            <label for="Excessive_Worry">19.In a semester, how often have you worried too much about academic affairs?</label>
+            <select class="form-control" id="Excessive_Worry" name="Excessive_Worry" required>
+                <option value="0">0- Not at all</option>
+                <option value="1">1- Several days</option>
+                <option value="2">2- More than half the days</option>
+                <option value="3">3- Nearly every day</option>
+            </select>
+        </div>
+
+        <!-- Su'aal 20: Restless_Academic -->
+        <div class="form-group">
+            <label for="Restless_Academic ">20. In a semester, how often have you been so restless due to academic pressure that it is hard to sit still?</label>
+            <select class="form-control" id="Restless_Academic" name="Restless_Academic" required>
+                <option value="0">0- Not at all</option>
+                <option value="1">1- Several days</option>
+                <option value="2">2- More than half the days</option>
+                <option value="3">3- Nearly every day</option>
+            </select>
+        </div>
+
+        <!-- Su'aal 21: Afraid_Academic -->
+        <div class="form-group">
+            <label for="Afraid_Academic">21  In a semester, how often have you felt afraid, as if something awful might happen?</label>
+            <select class="form-control" id="Afraid_Academic" name="Afraid_Academic" required>
+                <option value="0">0- Not at all</option>
+                <option value="1">1- Several days</option>
+                <option value="2">2- More than half the days</option>
+                <option value="3">3- Nearly every day</option>
+            </select>
+        </div>
+
+        <!-- Su'aal 22: Low_Interest -->
+        <div class="form-group">
+            <label for="Low_Interest">22. In a semester, how often have you had little interest or pleasure in doing things?</label>
+            <select class="form-control" id="Low_Interest" name="Low_Interest" required>
+                <option value="0">0- Not at all</option>
+                <option value="1">1- Several days</option>
+                <option value="2">2- More than half the days</option>
+                <option value="3">3- Nearly every day</option>
+            </select>
+        </div>
+
+        <!-- Su'aal 23: Depressed -->
+        <div class="form-group">
+            <label for="Depressed">23. In a semester, how often have you been feeling down, depressed or hopeless?</label>
+            <select class="form-control" id="Depressed" name="Depressed" required>
+                <option value="0">0- Not at all</option>
+                <option value="1">1- Several days</option>
+                <option value="2">2- More than half the days</option>
+                <option value="3">3- Nearly every day</option>
+            </select>
+        </div>
+
+        <!-- Su'aal 24: Sleep_Issue -->
+        <div class="form-group">
+            <label for="Sleep_Issue">24. In a semester, how often have you had trouble falling or staying asleep, or sleeping too much?</label>
+            <select class="form-control" id="Sleep_Issue" name="Sleep_Issue" required>
+                <option value="0">0- Not at all</option>
+                <option value="1">1- Several days</option>
+                <option value="2">2- More than half the days</option>
+                <option value="3">3- Nearly every day</option>
+            </select>
+        </div>
+
+        <!-- Su'aal 25: Low_Energy -->
+        <div class="form-group">
+            <label for="Low_Energy">25. In a semester, how often have you been feeling tired or having little energy?</label>
+            <select class="form-control" id="Low_Energy" name="Low_Energy" required>
+                <option value="0">0- Not at all</option>
+                <option value="1">1- Several days</option>
+                <option value="2">2- More than half the days</option>
+                <option value="3">3- Nearly every day</option>
+            </select>
+        </div>
+
+        <!-- Su'aal 26: Appetite_Issue -->
+        <div class="form-group">
+            <label for="Appetite_Issue">26.  In a semester, how often have you had poor appetite or overeating?</label>
+            <select class="form-control" id="Appetite_Issue" name="Appetite_Issue" required>
+                <option value="0">0- Not at all</option>
+                <option value="1">1- Several days</option>
+                <option value="2">2- More than half the days</option>
+                <option value="3">3- Nearly every day</option>
+            </select>
+        </div>
+
+        <!-- Su'aal 27: Low_SelfEsteem -->
+        <div class="form-group">
+            <label for="Low_SelfEsteem">27. In a semester, how often have you been feeling bad about yourself - or that you are a failure or have let yourself or your family down?</label>
+            <select class="form-control" id="Low_SelfEsteem" name="Low_SelfEsteem" required>
+                <option value="0">0- Not at all</option>
+                <option value="1">1- Several days</option>
+                <option value="2">2- More than half the days</option>
+                <option value="3">3- Nearly every day</option>
+            </select>
+        </div>
+
+        <!-- Su'aal 28: Concentration_Issue -->
+        <div class="form-group">
+            <label for="Concentration_Issue">18. In a semester, how often have you been having trouble concentrating on things, such as reading the books or watching television?</label>
+            <select class="form-control" id="Concentration_Issue" name="Concentration_Issue" required>
+                <option value="0">0- Not at all</option>
+                <option value="1">1- Several days</option>
+                <option value="2">2- More than half the days</option>
+                <option value="3">3- Nearly every day</option>
+            </select>
+        </div>
+
+        <!-- Su'aal 29: Motor_Change -->
+        <div class="form-group">
+            <label for="Motor_Change">29. In a semester, how often have you moved or spoke too slowly for other people to notice? Or you've been moving a lot more than usual because you've been restless?</label>
+            <select class="form-control" id="Motor_Change" name="Motor_Change" required>
+                <option value="0">0- Not at all</option>
+                <option value="1">1- Several days</option>
+                <option value="2">2- More than half the days</option>
+                <option value="3">3- Nearly every day</option>
+            </select>
+        </div>
+
+        <!-- Su'aal 30: Life_Stress -->
+        <div class="form-group">
+            <label for="Suicidal_Thoughts">30. In a semester, how often have you had thoughts that you would be better off dead, or of hurting yourself?</label>
+            <select class="form-control" id="Suicidal_Thoughts" name="Suicidal_Thoughts" required>
+                <option value="0">0- Not at all</option>
+                <option value="1">1- Several days</option>
+                <option value="2">2- More than half the days</option>
+                <option value="3">3- Nearly every day</option>
+            </select>
+        </div>
+
+       
+
+
+        <!-- Submit Button -->
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Predict Stress Score</button>
+    </form>
+
+    {% if prediction %}
+        <div class="alert alert-success mt-4" role="alert">
+            <h4 class="alert-heading">Prediction Result:</h4>
+            <p>The predicted Total Stress Score is: {{ prediction }}</p>
+        </div>
+    {% endif %}
+</div>
+
+<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+</body>
+</html>

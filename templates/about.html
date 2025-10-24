@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            margin-top: 60px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #0056b3;
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .btn-primary {
+            background-color: #007bff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 22px;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #fffacd;
+        }
+        .nav-link.active {
+  color: #FFC107 !important; /* Gold-style color */
+  font-weight: bold;
+  border-bottom: 2px solid #FFC107;
+}
+.nav-link {
+            color: #f5f3f3 !important;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: rgba(20, 19, 19, 0.6);">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Stress Detection</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                      <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link {% if request.path == '/predict' %}active{% endif %}" href="/predict">Predict</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link {% if request.path == '/upload_form' %}active{% endif %}" href="/upload_form">Upload File</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link {% if request.path == '/contact' %}active{% endif %}" href="/contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link {% if request.path == '/about' %}active{% endif %}" href="/about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/login' %}active{% endif %}" href="/login">login</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/SignUp' %}active{% endif %}" href="/SignUp">SingUp</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/LogOut' %}active{% endif %}" href="/LogOut">LogOut</a>
+                      </li>
+                  </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- About Section -->
+    <div class="container">
+        <h1>About Us</h1>
+        <p>Welcome to the Stress Detection System. We are dedicated to helping you understand and manage mental stress through advanced machine learning techniques.</p>
+
+        <!-- Team Section -->
+        <h3>Our Team</h3>
+        <div class="row">
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="https://via.placeholder.com/150" class="card-img-top" alt="Team Member 1">
+                    <div class="card-body">
+                        <h5 class="card-title">John Doe</h5>
+                        <p class="card-text">Data Scientist and Lead Researcher.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="https://via.placeholder.com/150" class="card-img-top" alt="Team Member 2">
+                    <div class="card-body">
+                        <h5 class="card-title">Jane Smith</h5>
+                        <p class="card-text">Software Engineer and System Architect.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card">
+                    <img src="https://via.placeholder.com/150" class="card-img-top" alt="Team Member 3">
+                    <div class="card-body">
+                        <h5 class="card-title">Mark Wilson</h5>
+                        <p class="card-text">Project Manager and Lead Developer.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="/" class="btn btn-primary">Go Back to Home</a>
+    </div>
+
+    <!-- Bootstrap JS (optional for functionality) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

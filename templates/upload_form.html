@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload CSV for Prediction</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-image: url("/static/3.jpg");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #f9f9f9;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background-color: rgba(20, 19, 19, 0.6);
+            border-bottom: 2px solid #f9f9f9;
+        }
+
+        .nav-link {
+            color: #f5f3f3 !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #FFC107 !important;
+        }
+        .navbar-nav .nav-link {
+        font-weight: 500;
+        transition: color 0.2s;
+        
+    }
+
+    .navbar-nav .nav-link:hover {
+        color: #fffacd;
+    }
+    .nav-link.active {
+  color: #FFC107 !important; /* Gold-style color */
+  font-weight: bold;
+  border-bottom: 2px solid #FFC107;
+}
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 15px;
+        }
+
+        h1 {
+            background-color: rgba(0, 0, 0, 0.6);
+            padding: 20px 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        form {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            width: 100%;
+            background-color: #f9f9f9;
+            color: #000;
+        }
+
+        input[type="submit"] {
+            padding: 10px 20px;
+            background-color: #900C3F;
+            color: #f9f9f9;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #b80f4b;
+        }
+
+        @media (max-width: 576px) {
+            form {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Stress Detection</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                      <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link {% if request.path == '/predict' %}active{% endif %}" href="/predict">Predict</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link {% if request.path == '/upload_form' %}active{% endif %}" href="/upload_form">Upload File</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link {% if request.path == '/contact' %}active{% endif %}" href="/contact">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                      <a class="nav-link {% if request.path == '/about' %}active{% endif %}" href="/about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/login' %}active{% endif %}" href="/login">login</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/SignUp' %}active{% endif %}" href="/SignUp">SingUp</a>
+                      </li>
+                      <li class="nav-item">
+                        <a class="nav-link {% if request.path == '/LogOut' %}active{% endif %}" href="/LogOut">LogOut</a>
+                      </li>
+                  </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <h1>Upload a CSV file for Prediction</h1>
+        <form method="POST" action="/upload" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <input type="submit" value="Upload CSV">
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
